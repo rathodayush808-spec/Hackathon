@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Smart Waste Collection Optimizer</title>
+
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>♻️ Smart Waste Collection Optimizer</h1>
+  </header>
+
+  <div id="controls">
+    <button id="optimizeBtn">Optimize Route</button>
+    <label>
+      Bins:
+      <input id="binCount" type="number" min="5" max="100" value="20" />
+    </label>
+    <label>
+      Threshold (%):
+      <input id="threshold" type="number" min="10" max="100" value="70" />
+    </label>
+  </div>
+
+  <div id="stats" aria-live="polite">
+    <div>Full bins: <span id="fullCount">0</span></div>
+    <div>Fixed route (km): <span id="fixedKm">0.00</span></div>
+    <div>Optimized route (km): <span id="optKm">0.00</span></div>
+    <div>Distance saved (km): <span id="savedKm">0.00</span></div>
+    <div>Estimated CO₂ saved (kg): <span id="savedCo2">0.00</span></div>
+  </div>
+
+  <div id="map"></div>
+
+  <!-- Leaflet JS then our script (defer so DOM exists) -->
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <script src="script.js" defer></script>
+</body>
+</html>
